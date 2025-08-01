@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.AssetInfoMapper">
+
+    <!-- 新增资产申请 -->
+    <insert id="insert">
+        insert into asset_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="employeeId != null">employee_id,</if>
+            <if test="departmentId != null">department_id,</if>
+            <if test="assetId != null">asset_id,</if>
+            <if test="name != null">name,</if>
+            <if test="time != null">time,</if>
+            <if test="status != null">status,</if>
+            <if test="note != null">note,</if>
+            <if test="num != null">num,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="employeeId != null">#{employeeId},</if>
+            <if test="departmentId != null">#{departmentId},</if>
+            <if test="assetId != null">#{assetId},</if>
+            <if test="name != null">#{name},</if>
+            <if test="time != null">#{time},</if>
+            <if test="status != null">#{status},</if>
+            <if test="note != null">#{note},</if>
+            <if test="num != null">#{num},</if>
+        </trim>
+    </insert>
+
+    <!-- 根据ID更新资产申请 -->
+    <update id="updateById">
+        update asset_info
+        <set>
+            <if test="employeeId != null">employee_id = #{employeeId},</if>
+            <if test="departmentId != null">department_id = #{departmentId},</if>
+            <if test="assetId != null">asset_id = #{assetId},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="time != null">time = #{time},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="note != null">note = #{note},</if>
+            <if test="num != null">num = #{num},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!-- 根据ID删除资产申请 -->
+    <delete id="deleteById">
+        delete from asset_info where id = #{id}
+    </delete>
+
+    <!-- 批量删除 -->
+    <delete id="deleteBatch">
+        delete from asset_info where id in
+        <foreach collection="list" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!-- 根据ID查询资产申请 -->
+    <select id="selectById" resultType="com.example.entity.AssetInfo">
+        select * from asset_info where id = #{id}
+    </select>
+
+    <!-- 查询所有资产申请 -->
+    <select id="selectAll" resultType="com.example.entity.AssetInfo">
+        SELECT
+        asset_info.*,
+        employee.NAME AS employeeName,
+        department.NAME AS departmentName,
+        all_asset.NAME AS assetName
+        FROM
+        asset_info
+        LEFT JOIN employee ON asset_info.employee_id = employee.id
+        LEFT JOIN department ON asset_info.department_id = department.id
+        LEFT JOIN all_asset ON asset_info.asset_id = all_asset.id
+
+
+        <where>
+            <if test="name != null and name != ''">and asset_info.name like concat('%', #{name}, '%')</if>
+            <if test="employeeId != null">and asset_info.employee_id = #{employeeId}</if>
+            <if test="departmentId != null">and asset_info.department_id = #{departmentId}</if>
+            <if test="assetId != null">and asset_info.asset_id = #{assetId}</if>
+            <if test="status != null">and asset_info.status = #{status}</if>
+
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectWordCloudStats" resultType="map">
+        SELECT
+            ai.name AS name,
+            SUM(ai.num) AS value
+        FROM
+            asset_info ai
+
+        GROUP BY
+            ai.name
+    </select>
+</mapper>

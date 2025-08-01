@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.AssetAllocationMapper">  <!-- 对应你的 Mapper 接口 -->
+
+    <!-- ResultMap：定义如何映射 SQL 结果到 AssetApplyVo（字段别名需匹配 VO 属性） -->
+    <resultMap id="AssetAllocationVoMap" type="com.example.vo.AssetAllocationVo">
+        <id property="id" column="id" />
+        <result property="image" column="image" />
+        <result property="employeeName" column="employee_name" />
+        <result property="departmentName" column="department_name" />
+        <result property="assetName" column="asset_name" />
+        <result property="applyNum" column="apply_num" />
+        <result property="applyStatus" column="apply_status" />
+        <result property="note" column="note" />
+    </resultMap>
+
+    <!-- 主管查询：按部门 ID + 可选 status，返回 VO 分页 -->
+    <select id="selectAssetAllocationVo" resultMap="AssetAllocationVoMap">
+        SELECT
+        aa.id,
+        ac.image,
+        e.username AS employee_name,
+        d.name AS department_name,
+        ac.name AS asset_name,
+        aa.num AS apply_num,
+        aa.status AS apply_status,
+
+        aa.note
+        FROM asset_allocation aa
+        INNER JOIN employee e ON aa.employee_id = e.id
+        INNER JOIN department d ON e.department_id = d.id
+        INNER JOIN asset_catalog ac ON aa.asset_id = ac.id
+        <where>
+            <if test="departmentId != null and departmentId != ''">
+                AND d.id = #{departmentId}
+            </if>
+            <if test="employeeId  != null and employeeId  != ''">
+                AND e.id = #{employeeId }
+            </if>
+            <if test="status != null and status != ''">
+                AND aa.status = #{status}
+            </if>
+        </where>
+        ORDER BY aa.time DESC
+    </select>
+
+</mapper>

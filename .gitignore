@@ -1,0 +1,77 @@
+# 通用忽略：临时文件、日志、备份
+*~
+*.bak
+*.swp
+*.tmp
+.DS_Store  # Mac 系统文件
+Thumbs.db  # Windows 系统文件
+*.log
+logs/
+*.pid
+
+# 忽略环境变量和敏感配置（防止泄露密码/API Key）
+
+.env.local
+application-secret.yml  # 如果有敏感的 Spring 配置
+*.pem  # 证书文件
+*.key
+
+# Java/Spring Boot 后端忽略
+# 构建目录和产物
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+
+# Maven/Gradle 相关
+.mvn/
+mvnw
+mvnw.cmd
+.gradle/
+build/
+
+# IDE 配置（IntelliJ IDEA、Eclipse 等）
+.idea/  # IDEA 项目配置（如果你想分享 .idea，可以移除这行，但通常忽略）
+*.iml   # IDEA 模块文件
+*.iws
+out/
+.classpath
+.project
+.settings/
+.vscode/  # VS Code 配置（如果用 VS Code 编辑前端）
+
+# 前端忽略（假设 Node.js 框架，如 Vue/React/Angular）
+node_modules/  # npm 依赖，不要上传（太大，用 package.json 安装）
+dist/         # 构建输出目录
+build/        # 另一些框架的构建目录
+.tmp/
+.temp/
+.cache/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+
+# 测试和覆盖率报告
+coverage/
+*.lcov
+
+# Docker/容器相关（如果你的项目有）
+docker-compose.override.yml
+*.dockerignore
+
+# 数据库/迁移文件（如果有 Flyway/Liquibase）
+
+migrations/
+
+# 其他自定义：根据你的项目添加
+# e.g., 如果有图片/上传文件目录
+uploads/
+temp/
+
+# 例外：如果有些文件要强制包含，用 ! 前缀
+# !important.log  # 示例：强制包含 important.log

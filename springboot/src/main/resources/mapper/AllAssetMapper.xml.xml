@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.AllAssetMapper">
+
+    <!-- 新增资产 -->
+    <insert id="insert">
+        insert into all_asset
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="image != null">image,</if>
+            <if test="name != null">name,</if>
+            <if test="num != null">num,</if>
+            <if test="price != null">price,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="image != null">#{image},</if>
+            <if test="name != null">#{name},</if>
+            <if test="num != null">#{num},</if>
+            <if test="price != null">#{price},</if>
+        </trim>
+    </insert>
+
+    <!-- 根据ID更新资产 -->
+    <update id="updateById">
+        update all_asset
+        <set>
+            <if test="image != null">image = #{image},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="num != null">num = #{num},</if>
+            <if test="price != null">price = #{price},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!-- 根据ID删除资产 -->
+    <delete id="deleteById">
+        delete from all_asset where id = #{id}
+    </delete>
+
+    <!-- 批量删除 -->
+    <delete id="deleteBatch">
+        delete from all_asset where id in
+        <foreach collection="list" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!-- 根据ID查询资产 -->
+    <select id="selectById" resultType="com.example.entity.AllAsset">
+        select * from all_asset where id = #{id}
+    </select>
+
+    <!-- 查询所有资产 -->
+    <select id="selectAll" resultType="com.example.entity.AllAsset">
+        select * from all_asset
+        <where>
+            <if test="name != null and name != ''">and name like concat('%', #{name}, '%')</if>
+        </where>
+        order by id desc
+    </select>
+</mapper>

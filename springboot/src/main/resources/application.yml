@@ -1,0 +1,36 @@
+server:
+  port: 9090
+
+# 数据库配置（不变）
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root   # 你本地的数据库用户名
+    password: 123456 # 你本地的数据库密码
+    url: jdbc:mysql://localhost:3306/xm_resource_manager?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=true
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+# MyBatis-Plus 配置（新增/迁移）
+mybatis-plus:
+  # 全局配置（可选，设置ID自增、逻辑删除等）
+  global-config:
+    db-config:
+      id-type: auto  # 主键类型：AUTO（数据库自增，推荐MySQL）
+      # logic-delete-field: deleted  # 如果用逻辑删除，配置这个（字段名）和值
+      # logic-delete-value: 1
+      # logic-not-delete-value: 0
+  # 配置（迁移你的日志和驼峰）
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 日志输出到控制台（开发用）
+    map-underscore-to-camel-case: true  # 下划线转驼峰（e.g., user_name -> userName）
+  # Mapper XML位置（可选，如果生成器生成了XML文件，添加这个；否则可删）
+  # mapper-locations: classpath:mapper/*.xml
+  # type-aliases-package: com.example.entity  # 如果需要别名，添加；MP自动扫描可省
+
+# 分页（移除PageHelper，MP内置无需配置）
+
+# 自定义（不变）
+ip: localhost

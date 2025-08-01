@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.FinancialMapper">
+
+
+
+    <select id="selectDepartmentStats" resultType="map">
+        SELECT
+            d.name AS name,
+            SUM(CAST(f.price AS DECIMAL(10,2))) AS value
+        FROM
+            financial f
+            LEFT JOIN department d ON f.department_id = d.id
+        GROUP BY
+            d.id, d.name
+    </select>
+</mapper>

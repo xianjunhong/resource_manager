@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.HolidayMapper">  <!-- 对应 Mapper 接口 -->
+
+    <!-- ResultMap：定义如何映射 SQL 结果到 HolidayVo（字段别名需匹配 VO 属性） -->
+    <resultMap id="HolidayVoMap" type="com.example.vo.HolidayVo">
+        <id property="id" column="id" />
+        <result property="reason" column="reason" />
+        <result property="employeeName" column="employee_name" />
+        <result property="departmentName" column="department_name" />  <!-- 匹配 VO 的 departmentName -->
+        <result property="startDate" column="start_date" javaType="java.time.LocalDate" />  <!-- LocalDate 映射 -->
+        <result property="endDate" column="end_date" javaType="java.time.LocalDate" />
+        <result property="status" column="status" />
+        <result property="note" column="note" />
+    </resultMap>
+
+    <!-- 查询：动态条件（departmentId、employeeId 和 status 可选） -->
+    <select id="selectHolidayVo" resultMap="HolidayVoMap">
+        SELECT
+        h.id,
+        h.reason,
+        e.username AS employee_name,  <!-- 假设 employee 表有 username 字段 -->
+        d.name AS department_name,   <!-- 部门名称 -->
+        h.start_date,
+        h.end_date,
+        h.status,
+        h.note
+        FROM holiday h
+        INNER JOIN employee e ON h.employee_id = e.id
+        INNER JOIN department d ON e.department_id = d.id
+        <where>  <!-- 动态 WHERE：自动处理 AND -->
+            <if test="departmentId != null">
+                AND d.id = #{departmentId}  <!-- 可选：部门过滤 -->
+            </if>
+            <if test="employeeId != null">
+                AND e.id = #{employeeId}   <!-- 可选：员工过滤 -->
+            </if>
+            <if test="status != null and status != ''">
+                AND h.status = #{status}   <!-- 可选：状态过滤 -->
+            </if>
+        </where>
+        ORDER BY h.start_date DESC  <!-- 示例排序；可改 -->
+    </select>
+
+</mapper>
