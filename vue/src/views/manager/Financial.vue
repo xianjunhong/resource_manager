@@ -1,56 +1,56 @@
 <template>
   <div>
     <div class="search">
-      <el-input placeholder="请输入支出说明查询" style="width: 200px" v-model="searchForm.name"></el-input>
-      <el-button type="info" plain style="margin-left: 10px" @click="load(1)">查询</el-button>
-      <el-button type="warning" plain style="margin-left: 10px" @click="reset">重置</el-button>
+      <el-input v-model="searchForm.name" placeholder="请输入支出说明查询" style="width: 200px"></el-input>
+      <el-button plain style="margin-left: 10px" type="info" @click="load(1)">查询</el-button>
+      <el-button plain style="margin-left: 10px" type="warning" @click="reset">重置</el-button>
     </div>
 
     <div class="operation">
-      <el-button type="primary" plain @click="handleAdd">新增</el-button>
-      <el-button type="danger" plain @click="delBatch">批量删除</el-button>
+      <el-button plain type="primary" @click="handleAdd">新增</el-button>
+      <el-button plain type="danger" @click="delBatch">批量删除</el-button>
     </div>
 
     <div class="table">
-      <el-table :data="tableData" stripe  @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center"></el-table-column>
-        <el-table-column prop="id" label="序号" width="80" align="center" sortable></el-table-column>
-        <el-table-column prop="name" label="支出说明" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="price" label="支出金额" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="time" label="支出时间" show-overflow-tooltip></el-table-column>
-        <el-table-column  label="支出部门" show-overflow-tooltip>
+      <el-table :data="tableData" stripe @selection-change="handleSelectionChange">
+        <el-table-column align="center" type="selection" width="55"></el-table-column>
+        <el-table-column align="center" label="序号" prop="id" sortable width="80"></el-table-column>
+        <el-table-column label="支出说明" prop="name" show-overflow-tooltip></el-table-column>
+        <el-table-column label="支出金额" prop="price" show-overflow-tooltip></el-table-column>
+        <el-table-column label="支出时间" prop="time" show-overflow-tooltip></el-table-column>
+        <el-table-column label="支出部门" show-overflow-tooltip>
           <template v-slot="scope">
             {{ getDepartmentName(scope.row.departmentId) }}
           </template>
         </el-table-column>
 
 
-        <el-table-column label="操作" width="180" align="center">
+        <el-table-column align="center" label="操作" width="180">
           <template v-slot="scope">
-            <el-button plain type="primary" @click="handleEdit(scope.row)" size="mini">编辑</el-button>
-            <el-button plain type="danger" size="mini" @click=del(scope.row.id)>删除</el-button>
+            <el-button plain size="mini" type="primary" @click="handleEdit(scope.row)">编辑</el-button>
+            <el-button plain size="mini" type="danger" @click=del(scope.row.id)>删除</el-button>
           </template>
         </el-table-column>
       </el-table>
 
       <div class="pagination">
         <el-pagination
-            background
-            @current-change="handleCurrentChange"
             :current-page="pageNum"
-            :page-sizes="[5, 10, 20]"
             :page-size="pageSize"
+            :page-sizes="[5, 10, 20]"
+            :total="total"
+            background
             layout="total, prev, pager, next"
-            :total="total">
+            @current-change="handleCurrentChange">
         </el-pagination>
       </div>
     </div>
 
 
-    <el-dialog title="支出信息" :visible.sync="fromVisible" width="40%" :close-on-click-modal="false" destroy-on-close>
-      <el-form label-width="100px" style="padding-right: 50px" :model="form" :rules="rules" ref="formRef">
-        <el-form-item prop="departmentId" label="部门" >
-          <el-select v-model="form.departmentId" placeholder="请选择部门 " :disabled="form.id != null" style="width: 100%">
+    <el-dialog :close-on-click-modal="false" :visible.sync="fromVisible" destroy-on-close title="支出信息" width="40%">
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="100px" style="padding-right: 50px">
+        <el-form-item label="部门" prop="departmentId">
+          <el-select v-model="form.departmentId" :disabled="form.id != null" placeholder="请选择部门 " style="width: 100%">
             <el-option
                 v-for="item in departmentData"
                 :key="item.id"
@@ -60,20 +60,20 @@
           </el-select>
         </el-form-item>
 
-        <el-form-item prop="name" label="支出说明">
-          <el-input type="textarea" v-model="form.name" placeholder="请输入支出说明" ></el-input>
+        <el-form-item label="支出说明" prop="name">
+          <el-input v-model="form.name" placeholder="请输入支出说明" type="textarea"></el-input>
         </el-form-item>
-        <el-form-item prop="price" label="金额">
-          <el-input v-model="form.price" placeholder="请输入支出金额" ></el-input>
+        <el-form-item label="金额" prop="price">
+          <el-input v-model="form.price" placeholder="请输入支出金额"></el-input>
         </el-form-item>
 
-        <el-form-item prop="time" label="支出时间">
+        <el-form-item label="支出时间" prop="time">
           <el-date-picker
               v-model="form.time"
-              type="date"
               placeholder="选择支出时间"
-              value-format="yyyy-MM-dd"
-              style="width: 100%">
+              style="width: 100%"
+              type="date"
+              value-format="yyyy-MM-dd">
           </el-date-picker>
         </el-form-item>
 
@@ -109,12 +109,8 @@ export default {
 
       },
 
-      form: {
-
-      },
-      rules: {
-
-      }
+      form: {},
+      rules: {}
     }
   },
   created() {
@@ -221,7 +217,7 @@ export default {
         this.$message.error('请求失败')
       })
     },
-    getDepartmentName(departmentId){
+    getDepartmentName(departmentId) {
       return this.departmentData.find(item => item.id === departmentId)?.name
     }
 

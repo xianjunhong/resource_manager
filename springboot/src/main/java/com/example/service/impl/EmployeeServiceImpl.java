@@ -11,12 +11,9 @@ import com.example.common.enums.ResultCodeEnum;
 import com.example.common.enums.RoleEnum;
 import com.example.entity.Account;
 import com.example.entity.Employee;
-import com.example.entity.Notice;
 import com.example.exception.CustomException;
 import com.example.mapper.EmployeeMapper;
 import com.example.utils.TokenUtils;
-import com.github.pagehelper.PageHelper;
-import com.github.pagehelper.PageInfo;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -52,14 +49,13 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, Employee> i
             employee.setName(employee.getUsername());
         }
         if (ObjectUtil.isEmpty(employee.getLevel())) {
-             employee.setLevel(LevelEnum.EMPLOYEE.level);
+            employee.setLevel(LevelEnum.EMPLOYEE.level);
         }
 
         employee.setRole(RoleEnum.USER.name());
 
         this.save(employee);
     }
-
 
 
     /**
@@ -127,15 +123,12 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, Employee> i
     }
 
 
-
-
     /**
      * 统计每个部门多少员工
      */
 //    public List<Map<String, Object>> selectDepartmentStats() {
 //        return employeeMapper.selectDepartmentStats();
 //    }
-
     public List<Employee> selectAll(Employee employee) {
         List<Employee> list = lambdaQuery()
                 .like(employee.getUsername() != null, Employee::getUsername, employee.getUsername())
@@ -143,10 +136,10 @@ public class EmployeeServiceImpl extends ServiceImpl<EmployeeMapper, Employee> i
                 .eq(employee.getRole() != null, Employee::getRole, employee.getRole())
                 .eq(employee.getLevel() != null, Employee::getLevel, employee.getLevel())
                 .list();
-        return  list;
+        return list;
     }
 
-    public List<Map<String, Object>> selectDepartmentStats(){
+    public List<Map<String, Object>> selectDepartmentStats() {
         return employeeMapper.selectDepartmentStats();
     }
 }

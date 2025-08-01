@@ -1,43 +1,44 @@
 <template>
   <div>
     <div class="search">
-      <el-input placeholder="请输入请假原因查询" style="width: 200px" v-model="searchForm.name"></el-input>
-      <el-button type="info" plain style="margin-left: 10px" @click="load(1)">查询</el-button>
-      <el-button type="warning" plain style="margin-left: 10px" @click="reset">重置</el-button>
+      <el-input v-model="searchForm.name" placeholder="请输入请假原因查询" style="width: 200px"></el-input>
+      <el-button plain style="margin-left: 10px" type="info" @click="load(1)">查询</el-button>
+      <el-button plain style="margin-left: 10px" type="warning" @click="reset">重置</el-button>
     </div>
 
     <div class="operation">
-      <el-button type="primary" plain @click="handleAdd">新增资产</el-button>
-      <el-button type="danger" plain @click="delBatch">删除资产</el-button>
+      <el-button plain type="primary" @click="handleAdd">新增资产</el-button>
+      <el-button plain type="danger" @click="delBatch">删除资产</el-button>
     </div>
 
     <div class="table">
-      <el-table :data="tableData" stripe  @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center"></el-table-column>
-        <el-table-column prop="id" label="序号" width="80" align="center" sortable></el-table-column>
+      <el-table :data="tableData" stripe @selection-change="handleSelectionChange">
+        <el-table-column align="center" type="selection" width="55"></el-table-column>
+        <el-table-column align="center" label="序号" prop="id" sortable width="80"></el-table-column>
 
         <el-table-column label="资产图片">
           <template v-slot="scope">
             <div style="display: flex; align-items: center">
-              <el-image style="width: 100px;  border-radius: 5px" v-if="scope.row.image"
-                        :src="scope.row.image" :preview-src-list="[scope.row.image]">{{scope.row.image}}</el-image>
+              <el-image v-if="scope.row.image" :preview-src-list="[scope.row.image]"
+                        :src="scope.row.image" style="width: 100px;  border-radius: 5px">{{ scope.row.image }}
+              </el-image>
             </div>
           </template>
         </el-table-column>
 
-        <el-table-column prop="name" label="资产名称" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="price" label="资产价格" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="num" label="剩余数量" show-overflow-tooltip></el-table-column>
+        <el-table-column label="资产名称" prop="name" show-overflow-tooltip></el-table-column>
+        <el-table-column label="资产价格" prop="price" show-overflow-tooltip></el-table-column>
+        <el-table-column label="剩余数量" prop="num" show-overflow-tooltip></el-table-column>
 
 
-        <el-table-column label="操作" width="180" align="center">
-          <template v-slot="scope" v-if="user.role==='USER'">
-            <el-button   type="success" @click="applyEdit(scope.row)" size="mini">申请</el-button>
+        <el-table-column align="center" label="操作" width="180">
+          <template v-if="user.role==='USER'" v-slot="scope">
+            <el-button size="mini" type="success" @click="applyEdit(scope.row)">申请</el-button>
 
           </template>
-          <template v-slot="scope" v-else>
-            <el-button size="mini" type="primary" plain @click="handleEdit(scope.row)">编辑</el-button>
-            <el-button size="mini" type="danger" plain @click="del(scope.row.id)">删除</el-button>
+          <template v-else v-slot="scope">
+            <el-button plain size="mini" type="primary" @click="handleEdit(scope.row)">编辑</el-button>
+            <el-button plain size="mini" type="danger" @click="del(scope.row.id)">删除</el-button>
           </template>
         </el-table-column>
 
@@ -45,20 +46,20 @@
 
       <div class="pagination">
         <el-pagination
-            background
-            @current-change="handleCurrentChange"
             :current-page="pageNum"
-            :page-sizes="[5, 10, 20]"
             :page-size="pageSize"
+            :page-sizes="[5, 10, 20]"
+            :total="total"
+            background
             layout="total, prev, pager, next"
-            :total="total">
+            @current-change="handleCurrentChange">
         </el-pagination>
       </div>
     </div>
 
 
-    <el-dialog title="添加资产" :visible.sync="fromVisible" width="40%" :close-on-click-modal="false" destroy-on-close>
-      <el-form :model="form" label-width="100px" style="padding-right: 50px" :rules="rules" ref="formRef">
+    <el-dialog :close-on-click-modal="false" :visible.sync="fromVisible" destroy-on-close title="添加资产" width="40%">
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="100px" style="padding-right: 50px">
         <el-form-item label="名称" prop="name">
           <el-input v-model="form.name" placeholder="资产名称"></el-input>
         </el-form-item>
@@ -70,11 +71,11 @@
         </el-form-item>
         <el-form-item label="资产图片">
           <el-upload
-              class="avatar-uploader"
               :action="$baseUrl + '/files/upload'"
               :headers="{ token: user.token }"
-              list-type="picture"
               :on-success="handleAvatarSuccess"
+              class="avatar-uploader"
+              list-type="picture"
           >
             <el-button type="primary">上传图片</el-button>
           </el-upload>
@@ -87,8 +88,8 @@
       </div>
     </el-dialog>
 
-    <el-dialog title="编辑资产" :visible.sync="fromVisible" width="40%" :close-on-click-modal="false" destroy-on-close>
-      <el-form :model="form" label-width="100px" style="padding-right: 50px"  ref="formRef">
+    <el-dialog :close-on-click-modal="false" :visible.sync="fromVisible" destroy-on-close title="编辑资产" width="40%">
+      <el-form ref="formRef" :model="form" label-width="100px" style="padding-right: 50px">
 
         <el-form-item label="名称" prop="name">
           <el-input v-model="form.name" placeholder="资产名称"></el-input>
@@ -101,11 +102,11 @@
         </el-form-item>
         <el-form-item label="资产图片">
           <el-upload
-              class="avatar-uploader"
               :action="$baseUrl + '/files/upload'"
               :headers="{ token: user.token }"
-              list-type="picture"
               :on-success="handleAvatarSuccess"
+              class="avatar-uploader"
+              list-type="picture"
           >
             <el-button type="primary">上传图片</el-button>
           </el-upload>
@@ -119,11 +120,11 @@
 
 
     <!--    下面是员工看到的-->
-    <el-dialog title="申请资产" :visible.sync="applyVisible" width="40%" :close-on-click-modal="false" destroy-on-close>
-      <el-form :model="form" label-width="100px" style="padding-right: 50px" :rules="rules"  ref="formRef">
+    <el-dialog :close-on-click-modal="false" :visible.sync="applyVisible" destroy-on-close title="申请资产" width="40%">
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="100px" style="padding-right: 50px">
 
         <el-form-item label="数量" prop="num">
-          <el-input  type="number" v-model="form.num" placeholder="申请数量"></el-input>
+          <el-input v-model="form.num" placeholder="申请数量" type="number"></el-input>
         </el-form-item>
 
       </el-form>
@@ -162,9 +163,9 @@ export default {
 
       form: {},
       rules: {
-        name: [{ required: true, message: '请输入资产名称', trigger: 'blur' }],
+        name: [{required: true, message: '请输入资产名称', trigger: 'blur'}],
         num: [
-          { required: true, message: '请输入申请数量', trigger: 'blur' },
+          {required: true, message: '请输入申请数量', trigger: 'blur'},
 
         ]
 
@@ -218,7 +219,7 @@ export default {
       this.$refs.formRef.validate((valid) => {
         if (valid) {
           this.$request({
-            url:  '/asset_catalog/applyAssetNum' ,
+            url: '/asset_catalog/applyAssetNum',
             method: 'PUT',
             data: this.form
           }).then(res => {

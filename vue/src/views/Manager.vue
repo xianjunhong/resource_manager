@@ -3,8 +3,8 @@
     <!--  头部  -->
     <div class="manager-header">
       <div class="manager-header-left">
-        <img src="@/assets/imgs/logo.png" />
-        <div class="title">{{app_title}}</div>
+        <img src="@/assets/imgs/logo.png"/>
+        <div class="title">{{ app_title }}</div>
       </div>
 
       <div class="manager-header-center">
@@ -17,8 +17,8 @@
       <div class="manager-header-right">
         <el-dropdown placement="bottom">
           <div class="avatar">
-            <img :src="user.avatar || 'https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png'" />
-            <div>{{ user.name ||  '管理员' }}</div>
+            <img :src="user.avatar || 'https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png'"/>
+            <div>{{ user.name || '管理员' }}</div>
           </div>
           <el-dropdown-menu slot="dropdown">
             <el-dropdown-item @click.native="goToPerson">个人信息</el-dropdown-item>
@@ -33,16 +33,16 @@
     <div class="manager-main">
       <!--  侧边栏  -->
       <div class="manager-main-left">
-        <el-menu :default-openeds="['info', 'user']" router style="border: none" :default-active="$route.path">
+        <el-menu :default-active="$route.path" :default-openeds="['info', 'user']" router style="border: none">
           <el-menu-item index="/home">
             <i class="el-icon-s-home"></i>
             <span slot="title">系统首页</span>
           </el-menu-item>
-          <el-submenu index="info" v-if="user.role === 'ADMIN'">
+          <el-submenu v-if="user.role === 'ADMIN'" index="info">
             <template slot="title">
-              <i class="el-icon-menu" ></i><span>信息管理</span>
+              <i class="el-icon-menu"></i><span>信息管理</span>
             </template>
-            <el-menu-item  index="/notice">公告信息</el-menu-item>
+            <el-menu-item index="/notice">公告信息</el-menu-item>
             <el-menu-item index="/department">部门信息</el-menu-item>
           </el-submenu>
 
@@ -73,7 +73,7 @@
 
       <!--  数据表格  -->
       <div class="manager-main-right">
-        <router-view @update:user="updateUser" />
+        <router-view @update:user="updateUser"/>
       </div>
     </div>
 
@@ -86,7 +86,7 @@ export default {
   data() {
     return {
       user: JSON.parse(localStorage.getItem('xm-user') || '{}'),
-      app_title:process.env.VUE_APP_TITLE
+      app_title: process.env.VUE_APP_TITLE
     }
   },
   created() {
@@ -102,7 +102,7 @@ export default {
       // 根据用户角色跳转到个人信息页面，并传递role参数
       this.$router.push({
         path: '/person',
-        query: { role: this.user.role }
+        query: {role: this.user.role}
       })
       // if (this.user.role === 'ADMIN') {
       //   this.$router.push('/adminPerson')

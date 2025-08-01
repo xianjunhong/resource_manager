@@ -18,12 +18,13 @@ import java.util.Map;
  */
 public interface EmployeeService extends IService<Employee> {
 
-     void add(Employee employee);
+    void add(Employee employee);
 
     List<Employee> selectAll(Employee employee);
 
     void updatePassword(Account account);
 
     IPage<Employee> page(Employee employee, Integer pageNum, Integer pageSize);
+
     List<Map<String, Object>> selectDepartmentStats();
 }

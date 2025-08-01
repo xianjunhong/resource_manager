@@ -4,14 +4,14 @@
 
     <!-- ResultMap：定义如何映射 SQL 结果到 AssetApplyVo（字段别名需匹配 VO 属性） -->
     <resultMap id="AssetAllocationVoMap" type="com.example.vo.AssetAllocationVo">
-        <id property="id" column="id" />
-        <result property="image" column="image" />
-        <result property="employeeName" column="employee_name" />
-        <result property="departmentName" column="department_name" />
-        <result property="assetName" column="asset_name" />
-        <result property="applyNum" column="apply_num" />
-        <result property="applyStatus" column="apply_status" />
-        <result property="note" column="note" />
+        <id property="id" column="id"/>
+        <result property="image" column="image"/>
+        <result property="employeeName" column="employee_name"/>
+        <result property="departmentName" column="department_name"/>
+        <result property="assetName" column="asset_name"/>
+        <result property="applyNum" column="apply_num"/>
+        <result property="applyStatus" column="apply_status"/>
+        <result property="note" column="note"/>
     </resultMap>
 
     <!-- 主管查询：按部门 ID + 可选 status，返回 VO 分页 -->

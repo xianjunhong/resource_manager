@@ -1,57 +1,57 @@
 <template>
   <div>
     <div class="search">
-      <el-input placeholder="请输入账号查询" style="width: 200px" v-model="username"></el-input>
-      <el-button type="info" plain style="margin-left: 10px" @click="load(1)">查询</el-button>
-      <el-button type="warning" plain style="margin-left: 10px" @click="reset">重置</el-button>
+      <el-input v-model="username" placeholder="请输入账号查询" style="width: 200px"></el-input>
+      <el-button plain style="margin-left: 10px" type="info" @click="load(1)">查询</el-button>
+      <el-button plain style="margin-left: 10px" type="warning" @click="reset">重置</el-button>
     </div>
 
     <div class="operation">
-      <el-button type="primary" plain @click="handleAdd">新增</el-button>
-      <el-button type="danger" plain @click="delBatch">批量删除</el-button>
+      <el-button plain type="primary" @click="handleAdd">新增</el-button>
+      <el-button plain type="danger" @click="delBatch">批量删除</el-button>
     </div>
 
     <div class="table">
       <el-table :data="tableData" strip @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center"></el-table-column>
-        <el-table-column prop="id" label="序号" width="70" align="center" sortable></el-table-column>
-        <el-table-column prop="username" label="账号"></el-table-column>
-        <el-table-column prop="name" label="姓名"></el-table-column>
-        <el-table-column prop="phone" label="电话"></el-table-column>
-        <el-table-column prop="email" label="邮箱"></el-table-column>
+        <el-table-column align="center" type="selection" width="55"></el-table-column>
+        <el-table-column align="center" label="序号" prop="id" sortable width="70"></el-table-column>
+        <el-table-column label="账号" prop="username"></el-table-column>
+        <el-table-column label="姓名" prop="name"></el-table-column>
+        <el-table-column label="电话" prop="phone"></el-table-column>
+        <el-table-column label="邮箱" prop="email"></el-table-column>
         <el-table-column label="头像">
           <template v-slot="scope">
             <div style="display: flex; align-items: center">
-              <el-image style="width: 40px; height: 40px; border-radius: 50%" v-if="scope.row.avatar"
-                        :src="scope.row.avatar" :preview-src-list="[scope.row.avatar]"></el-image>
+              <el-image v-if="scope.row.avatar" :preview-src-list="[scope.row.avatar]"
+                        :src="scope.row.avatar" style="width: 40px; height: 40px; border-radius: 50%"></el-image>
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop="role" label="角色"></el-table-column>
-        <el-table-column label="操作" align="center" width="180">
+        <el-table-column label="角色" prop="role"></el-table-column>
+        <el-table-column align="center" label="操作" width="180">
           <template v-slot="scope">
-            <el-button size="mini" type="primary" plain @click="handleEdit(scope.row)">编辑</el-button>
-            <el-button size="mini" type="danger" plain @click="del(scope.row.id)">删除</el-button>
+            <el-button plain size="mini" type="primary" @click="handleEdit(scope.row)">编辑</el-button>
+            <el-button plain size="mini" type="danger" @click="del(scope.row.id)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
 
       <div class="pagination">
         <el-pagination
-            background
-            @current-change="handleCurrentChange"
             :current-page="pageNum"
-            :page-sizes="[5, 10, 20]"
             :page-size="pageSize"
+            :page-sizes="[5, 10, 20]"
+            :total="total"
+            background
             layout="total, prev, pager, next"
-            :total="total">
+            @current-change="handleCurrentChange">
         </el-pagination>
       </div>
     </div>
 
 
-    <el-dialog title="管理员" :visible.sync="fromVisible" width="40%" :close-on-click-modal="false" destroy-on-close>
-      <el-form :model="form" label-width="100px" style="padding-right: 50px" :rules="rules" ref="formRef">
+    <el-dialog :close-on-click-modal="false" :visible.sync="fromVisible" destroy-on-close title="管理员" width="40%">
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="100px" style="padding-right: 50px">
         <el-form-item label="用户名" prop="username">
           <el-input v-model="form.username" placeholder="用户名"></el-input>
         </el-form-item>
@@ -66,11 +66,11 @@
         </el-form-item>
         <el-form-item label="头像">
           <el-upload
-              class="avatar-uploader"
               :action="$baseUrl + '/files/upload'"
               :headers="{ token: user.token }"
-              list-type="picture"
               :on-success="handleAvatarSuccess"
+              class="avatar-uploader"
+              list-type="picture"
           >
             <el-button type="primary">上传头像</el-button>
           </el-upload>

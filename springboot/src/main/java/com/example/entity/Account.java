@@ -1,9 +1,9 @@
 package com.example.entity;
 
+import com.baomidou.mybatisplus.annotation.TableField;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import com.baomidou.mybatisplus.annotation.TableField;
 
 @Data
 @NoArgsConstructor

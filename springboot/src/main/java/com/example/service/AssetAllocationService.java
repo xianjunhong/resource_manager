@@ -5,7 +5,6 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.example.entity.AssetAllocation;
 import com.example.vo.AssetAllocationVo;
-import com.github.pagehelper.PageInfo;
 
 import java.util.List;
 import java.util.Map;

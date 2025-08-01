@@ -15,14 +15,24 @@ import java.io.Serializable;
 public class AllAsset implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    /** 主键 */
+    /**
+     * 主键
+     */
     private Integer id;
-    /** 资产图片 */
+    /**
+     * 资产图片
+     */
     private String image;
-    /** 资产名称 */
+    /**
+     * 资产名称
+     */
     private String name;
-    /** 资产数量 */
+    /**
+     * 资产数量
+     */
     private Integer num;
-    /** 资产价格 */
+    /**
+     * 资产价格
+     */
     private String price;
 }

@@ -4,13 +4,11 @@ import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.example.entity.Financial;
-import com.example.entity.Notice;
 import com.example.mapper.FinancialMapper;
 import com.example.service.FinancialService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
 import java.util.List;
@@ -29,6 +27,7 @@ public class FinancialServiceImpl extends ServiceImpl<FinancialMapper, Financial
 
     @Resource
     private FinancialMapper financialMapper;
+
     @Override
     public List<Map<String, Object>> selectDepartmentStats() {
         return financialMapper.selectDepartmentStats();

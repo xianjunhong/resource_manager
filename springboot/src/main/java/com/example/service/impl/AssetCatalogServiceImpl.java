@@ -6,7 +6,6 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.example.common.Result;
 import com.example.common.enums.ApplyEnum;
 import com.example.common.enums.ResultCodeEnum;
 import com.example.common.enums.RoleEnum;
@@ -37,10 +36,11 @@ public class AssetCatalogServiceImpl extends ServiceImpl<AssetCatalogMapper, Ass
     private AssetCatalogService assetCatalogService;
     @Resource
     private AssetAllocationService assetAllocationService;
-    public IPage<AssetCatalog> selectPage(AssetCatalog assetInventory, Integer pageNum, Integer pageSize){
+
+    public IPage<AssetCatalog> selectPage(AssetCatalog assetInventory, Integer pageNum, Integer pageSize) {
         Page<AssetCatalog> page = new Page<>(pageNum, pageSize);
         LambdaQueryWrapper<AssetCatalog> wrapper = new LambdaQueryWrapper<>();
-        if(ObjectUtil.isNotEmpty(assetInventory.getName())){
+        if (ObjectUtil.isNotEmpty(assetInventory.getName())) {
             wrapper.like(AssetCatalog::getName, assetInventory.getName());
         }
         return baseMapper.selectPage(page, wrapper);
@@ -53,16 +53,15 @@ public class AssetCatalogServiceImpl extends ServiceImpl<AssetCatalogMapper, Ass
         if (currentNum < num) {
             throw new RuntimeException(ResultCodeEnum.Asset_Number_Error.msg);
         }
-        assetCatalog.setNum(currentNum -  num);
+        assetCatalog.setNum(currentNum - num);
         assetCatalogService.updateById(assetCatalog);
 
 //        更新完以后再往资产表里加一条信息
 
         Account currentUser = TokenUtils.getCurrentUser();
-        if(currentUser.getRole().equals(RoleEnum.USER.name()))
-        {
+        if (currentUser.getRole().equals(RoleEnum.USER.name())) {
 
-            Employee employee = (Employee)currentUser;
+            Employee employee = (Employee) currentUser;
             AssetAllocation assetAllocation = new AssetAllocation();
             assetAllocation.setEmployeeId(employee.getId());
             assetAllocation.setAssetId(assetCatalog.getId());

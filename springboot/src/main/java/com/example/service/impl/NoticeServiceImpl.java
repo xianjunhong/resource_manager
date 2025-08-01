@@ -5,10 +5,10 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.example.entity.Notice;
-import com.example.mapper.NoticeMapper;  // 假设你的Mapper
+import com.example.mapper.NoticeMapper;
 import com.example.service.NoticeService;
 import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;  // 用于判空
+import org.springframework.util.StringUtils;
 
 import java.util.List;
 

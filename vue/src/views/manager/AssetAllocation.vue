@@ -1,79 +1,80 @@
 <template>
   <div>
     <div class="search">
-      <el-input placeholder="请输入请假原因查询" style="width: 200px" v-model="searchForm.name"></el-input>
-      <el-button type="info" plain style="margin-left: 10px" @click="load(1)">查询</el-button>
-      <el-button type="warning" plain style="margin-left: 10px" @click="reset">重置</el-button>
+      <el-input v-model="searchForm.name" placeholder="请输入请假原因查询" style="width: 200px"></el-input>
+      <el-button plain style="margin-left: 10px" type="info" @click="load(1)">查询</el-button>
+      <el-button plain style="margin-left: 10px" type="warning" @click="reset">重置</el-button>
     </div>
 
 
-
     <div class="table">
-      <el-table :data="tableData" stripe  @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center"></el-table-column>
-        <el-table-column prop="id" label="序号" width="80" align="center" sortable></el-table-column>
+      <el-table :data="tableData" stripe @selection-change="handleSelectionChange">
+        <el-table-column align="center" type="selection" width="55"></el-table-column>
+        <el-table-column align="center" label="序号" prop="id" sortable width="80"></el-table-column>
         <el-table-column label="资产图片">
           <template v-slot="scope">
             <div style="display: flex; align-items: center">
-              <el-image style="width: 100px;  border-radius: 5px" v-if="scope.row.image"
-                        :src="scope.row.image" :preview-src-list="[scope.row.image]"></el-image>
+              <el-image v-if="scope.row.image" :preview-src-list="[scope.row.image]"
+                        :src="scope.row.image" style="width: 100px;  border-radius: 5px"></el-image>
             </div>
           </template>
         </el-table-column>
-        <el-table-column prop="employeeName" label="员工名称" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="departmentName" label="所属部门" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="assetName" label="资产名称" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="applyNum" label="申请数量" show-overflow-tooltip></el-table-column>
-<!--        <el-table-column prop="status" label="资产状态" show-overflow-tooltip></el-table-column>-->
+        <el-table-column label="员工名称" prop="employeeName" show-overflow-tooltip></el-table-column>
+        <el-table-column label="所属部门" prop="departmentName" show-overflow-tooltip></el-table-column>
+        <el-table-column label="资产名称" prop="assetName" show-overflow-tooltip></el-table-column>
+        <el-table-column label="申请数量" prop="applyNum" show-overflow-tooltip></el-table-column>
+        <!--        <el-table-column prop="status" label="资产状态" show-overflow-tooltip></el-table-column>-->
 
 
-        <el-table-column  label="审批状态" ><template v-slot="scope">
-          <span style="color: green;font-weight: bold">{{ scope.row.applyStatus }}</span>
-        </template></el-table-column>
-        <el-table-column prop="note" label="审批说明" show-overflow-tooltip></el-table-column>
+        <el-table-column label="审批状态">
+          <template v-slot="scope">
+            <span style="color: green;font-weight: bold">{{ scope.row.applyStatus }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column label="审批说明" prop="note" show-overflow-tooltip></el-table-column>
 
 
       </el-table>
 
       <div class="pagination">
         <el-pagination
-            background
-            @current-change="handleCurrentChange"
             :current-page="pageNum"
-            :page-sizes="[5, 10, 20]"
             :page-size="pageSize"
+            :page-sizes="[5, 10, 20]"
+            :total="total"
+            background
             layout="total, prev, pager, next"
-            :total="total">
+            @current-change="handleCurrentChange">
         </el-pagination>
       </div>
     </div>
 
 
-    <el-dialog title="薪资信息" :visible.sync="fromVisible" width="40%" :close-on-click-modal="false" destroy-on-close>
-      <el-form label-width="100px" style="padding-right: 50px" :model="form" :rules="rules" ref="formRef">
+    <el-dialog :close-on-click-modal="false" :visible.sync="fromVisible" destroy-on-close title="薪资信息" width="40%">
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="100px" style="padding-right: 50px">
 
 
-        <el-form-item prop="name" label="请假原因">
-          <el-input v-model="form.name" placeholder="请输入请假原因" ></el-input>
+        <el-form-item label="请假原因" prop="name">
+          <el-input v-model="form.name" placeholder="请输入请假原因"></el-input>
         </el-form-item>
 
 
-        <el-form-item prop="startDate" label="开始时间">
+        <el-form-item label="开始时间" prop="startDate">
           <el-date-picker
               v-model="form.startDate"
-              type="date"
               placeholder="选择开始时间"
-              value-format="yyyy-MM-dd"
-              style="width: 100%">
+              style="width: 100%"
+              type="date"
+              value-format="yyyy-MM-dd">
           </el-date-picker>
         </el-form-item>
-        <el-form-item prop="endDate" label="结束时间">
+        <el-form-item label="结束时间" prop="endDate">
           <el-date-picker
               v-model="form.endDate"
-              type="date"
               placeholder="选择结束时间"
-              value-format="yyyy-MM-dd"
-              style="width: 100%">
+              style="width: 100%"
+              type="date"
+              value-format="yyyy-MM-dd">
           </el-date-picker>
         </el-form-item>
 
@@ -110,13 +111,11 @@ export default {
         name: ''
       },
 
-      form: {
-
-      },
+      form: {},
       rules: {
-        name: [{ required: true, message: '请输入请假原因', trigger: 'blur' }],
-        startDate: [{ required: true, message: '请选择开始时间', trigger: 'blur' }],
-        endDate: [{ required: true, message: '请选择结束时间', trigger: 'blur' }],
+        name: [{required: true, message: '请输入请假原因', trigger: 'blur'}],
+        startDate: [{required: true, message: '请选择开始时间', trigger: 'blur'}],
+        endDate: [{required: true, message: '请选择结束时间', trigger: 'blur'}],
 
       }
     }

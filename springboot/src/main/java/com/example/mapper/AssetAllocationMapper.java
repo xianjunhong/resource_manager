@@ -24,9 +24,10 @@ public interface AssetAllocationMapper extends BaseMapper<AssetAllocation> {
 
     /**
      * 自定义 SQL：按部门 ID 查询资产申请（JOIN employee 和 department），支持可选 status 过滤
-     * @param page 分页对象
+     *
+     * @param page         分页对象
      * @param departmentId 部门 ID
-     * @param status 可选：审批状态（null 时忽略）
+     * @param status       可选：审批状态（null 时忽略）
      * @return 分页结果
      */
 

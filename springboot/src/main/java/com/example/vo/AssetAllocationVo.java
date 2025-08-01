@@ -1,5 +1,6 @@
 package com.example.vo;
-import lombok.Data;  // 导入 Lombok
+
+import lombok.Data;
 
 @Data  // 这行会生成所有 getter/sette
 public class AssetAllocationVo {

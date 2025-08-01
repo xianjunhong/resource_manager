@@ -1,6 +1,5 @@
 package com.example.service.impl;
 
-import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -8,16 +7,15 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.example.common.enums.ApplyEnum;
 import com.example.common.enums.LevelEnum;
 import com.example.common.enums.RoleEnum;
-import com.example.entity.*;
+import com.example.entity.Account;
+import com.example.entity.AssetAllocation;
+import com.example.entity.Employee;
 import com.example.mapper.AssetAllocationMapper;
 import com.example.service.AssetAllocationService;
 import com.example.service.EmployeeService;
 import com.example.utils.TokenUtils;
 import com.example.vo.AssetAllocationVo;
-import com.github.pagehelper.PageHelper;
-import com.github.pagehelper.PageInfo;
 import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
 
 import javax.annotation.Resource;
 import java.util.Collections;
@@ -40,6 +38,7 @@ public class AssetAllocationServiceImpl extends ServiceImpl<AssetAllocationMappe
     EmployeeService employeeService;
     @Resource
     AssetAllocationMapper assetAllocationMapper;
+
     @Override
     public IPage<AssetAllocation> selectPage(AssetAllocation assetAllocation, Integer pageNum, Integer pageSize) {
         Page<AssetAllocation> page = new Page<>(pageNum, pageSize);
@@ -51,8 +50,7 @@ public class AssetAllocationServiceImpl extends ServiceImpl<AssetAllocationMappe
     }
 
 
-
-//    这是资产的审批的页面，普通员工看不到这个页面
+    //    这是资产的审批的页面，普通员工看不到这个页面
     @Override
     public Page<AssetAllocationVo> selectPageWithApply(AssetAllocation assetAllocation, Integer pageNum, Integer pageSize) {
         Page<AssetAllocationVo> page = new Page<>(pageNum, pageSize);
@@ -74,15 +72,15 @@ public class AssetAllocationServiceImpl extends ServiceImpl<AssetAllocationMappe
                     return page.setRecords(Collections.emptyList());  // 无部门，返回空
                 }
                 // 调用自定义 SQL 的 Mapper 方法（带分页和 status）
-                return assetAllocationMapper.selectAssetAllocationVo(page, departmentId,null, ApplyEnum.HEADER_PENDING.status);
+                return assetAllocationMapper.selectAssetAllocationVo(page, departmentId, null, ApplyEnum.HEADER_PENDING.status);
             }
         } else if (currentUser.getRole().equals(RoleEnum.ADMIN.name())) {
             // 管理员：可以看到所有主管审批通过的记录（ status = ApplyEnum.ADMIN_PENDING.status）
 
-            return baseMapper.selectAssetAllocationVo(page, null,null, ApplyEnum.ADMIN_PENDING.status);
+            return baseMapper.selectAssetAllocationVo(page, null, null, ApplyEnum.ADMIN_PENDING.status);
         }
-            // 其他角色：返回空或抛异常（根据业务）
-            return page.setRecords(Collections.emptyList());
+        // 其他角色：返回空或抛异常（根据业务）
+        return page.setRecords(Collections.emptyList());
     }
 
     public List<Map<String, Object>> selectWordCloudStats() {
@@ -98,12 +96,12 @@ public class AssetAllocationServiceImpl extends ServiceImpl<AssetAllocationMappe
             Employee employee = employeeService.getById(currentUser.getId());
 //
 
-                return baseMapper.selectAssetAllocationVo(page, null, employee.getId(), null);
-            }
+            return baseMapper.selectAssetAllocationVo(page, null, employee.getId(), null);
+        }
 
-            // 管理员：可以看到所有资产记录
+        // 管理员：可以看到所有资产记录
 
-            return baseMapper.selectAssetAllocationVo(page, null, null, null);
+        return baseMapper.selectAssetAllocationVo(page, null, null, null);
 
 
     }
@@ -112,11 +110,9 @@ public class AssetAllocationServiceImpl extends ServiceImpl<AssetAllocationMappe
     public void approveApply(AssetAllocation assetAllocation) {
         Account currentUser = TokenUtils.getCurrentUser();
 //        如果当前用户是主管，则把状态改为待管理员审核
-        if(currentUser.getRole().equals(RoleEnum.USER.name()))
-        {
+        if (currentUser.getRole().equals(RoleEnum.USER.name())) {
             assetAllocation.setStatus(ApplyEnum.ADMIN_PENDING.status);
-        }
-        else{
+        } else {
             assetAllocation.setStatus(ApplyEnum.ADMIN_APPROVED.status);
         }
         this.updateById(assetAllocation);
@@ -126,11 +122,9 @@ public class AssetAllocationServiceImpl extends ServiceImpl<AssetAllocationMappe
     public void rejectApply(AssetAllocation assetAllocation) {
         Account currentUser = TokenUtils.getCurrentUser();
 //        如果当前用户是主管，则把状态改为待管理员审核
-        if(currentUser.getRole().equals(RoleEnum.USER.name()))
-        {
+        if (currentUser.getRole().equals(RoleEnum.USER.name())) {
             assetAllocation.setStatus(ApplyEnum.HEADER_REJECTED.status);
-        }
-        else{
+        } else {
             assetAllocation.setStatus(ApplyEnum.ADMIN_REJECTED.status);
         }
 

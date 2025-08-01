@@ -1,19 +1,23 @@
 <template>
   <div class="container">
     <div style="width: 400px; padding: 50px 30px; background-color: rgba(255,255,255,0.6); border-radius: 5px;">
-      <div style="text-align: center; font-size: 30px; margin-bottom: 20px; color: #333">{{app_title}}</div>
-      <el-form :model="form" :rules="rules" ref="formRef">
+      <div style="text-align: center; font-size: 30px; margin-bottom: 20px; color: #333">{{ app_title }}</div>
+      <el-form ref="formRef" :model="form" :rules="rules">
         <el-form-item prop="username">
-          <el-input size="medium" prefix-icon="el-icon-user" placeholder="请输入账号" v-model="form.username"></el-input>
+          <el-input v-model="form.username" placeholder="请输入账号" prefix-icon="el-icon-user" size="medium"></el-input>
         </el-form-item>
         <el-form-item prop="password">
-          <el-input size="medium" prefix-icon="el-icon-lock" placeholder="请输入密码" show-password  v-model="form.password"></el-input>
+          <el-input v-model="form.password" placeholder="请输入密码" prefix-icon="el-icon-lock" show-password
+                    size="medium"></el-input>
         </el-form-item>
         <el-form-item prop="confirmPass">
-          <el-input  size="medium" prefix-icon="el-icon-lock" placeholder="请确认密码" show-password  v-model="form.confirmPass"></el-input>
+          <el-input v-model="form.confirmPass" placeholder="请确认密码" prefix-icon="el-icon-lock" show-password
+                    size="medium"></el-input>
         </el-form-item>
         <el-form-item>
-          <el-button style="width: 100%; background-color: #2a60c9; border-color: #2a60c9; color: white" @click="register">注 册</el-button>
+          <el-button style="width: 100%; background-color: #2a60c9; border-color: #2a60c9; color: white"
+                     @click="register">注 册
+          </el-button>
         </el-form-item>
         <div style="display: flex; align-items: center">
           <div style="flex: 1"></div>
@@ -41,19 +45,19 @@ export default {
       }
     }
     return {
-      form: {role:"USER"},
+      form: {role: "USER"},
       rules: {
         username: [
-          { required: true, message: '请输入账号', trigger: 'blur' },
+          {required: true, message: '请输入账号', trigger: 'blur'},
         ],
         password: [
-          { required: true, message: '请输入密码', trigger: 'blur' },
+          {required: true, message: '请输入密码', trigger: 'blur'},
         ],
         confirmPass: [
-          { validator: validatePassword, trigger: 'blur' }
+          {validator: validatePassword, trigger: 'blur'}
         ]
       },
-      app_title:process.env.VUE_APP_TITLE
+      app_title: process.env.VUE_APP_TITLE
     }
   },
   created() {
@@ -92,6 +96,7 @@ export default {
   justify-content: center;
   color: #666;
 }
+
 a {
   color: #2a60c9;
 }

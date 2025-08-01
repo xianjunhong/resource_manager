@@ -1,57 +1,57 @@
 <template>
   <div>
     <div class="search">
-      <el-input placeholder="请输入标题查询" style="width: 200px" v-model="name"></el-input>
-      <el-button type="info" plain style="margin-left: 10px" @click="load(1)">查询</el-button>
-      <el-button type="warning" plain style="margin-left: 10px" @click="reset">重置</el-button>
+      <el-input v-model="name" placeholder="请输入标题查询" style="width: 200px"></el-input>
+      <el-button plain style="margin-left: 10px" type="info" @click="load(1)">查询</el-button>
+      <el-button plain style="margin-left: 10px" type="warning" @click="reset">重置</el-button>
     </div>
 
     <div class="operation">
-      <el-button type="primary" plain @click="handleAdd">新增</el-button>
-      <el-button type="danger" plain @click="delBatch">批量删除</el-button>
+      <el-button plain type="primary" @click="handleAdd">新增</el-button>
+      <el-button plain type="danger" @click="delBatch">批量删除</el-button>
     </div>
 
     <div class="table">
-      <el-table :data="tableData" stripe  @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center"></el-table-column>
-        <el-table-column prop="id" label="序号" width="80" align="center" sortable></el-table-column>
-        <el-table-column prop="name" label="部门名称" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="description" label="部门描述" show-overflow-tooltip></el-table-column>
-        <el-table-column  label="负责主管">
+      <el-table :data="tableData" stripe @selection-change="handleSelectionChange">
+        <el-table-column align="center" type="selection" width="55"></el-table-column>
+        <el-table-column align="center" label="序号" prop="id" sortable width="80"></el-table-column>
+        <el-table-column label="部门名称" prop="name" show-overflow-tooltip></el-table-column>
+        <el-table-column label="部门描述" prop="description" show-overflow-tooltip></el-table-column>
+        <el-table-column label="负责主管">
           <template v-slot="scope">
-            {{ scope.row.employeeName || ' 暂无负责人'}}
+            {{ scope.row.employeeName || ' 暂无负责人' }}
           </template>
         </el-table-column>
 
 
-        <el-table-column label="操作" width="180" align="center">
+        <el-table-column align="center" label="操作" width="180">
           <template v-slot="scope">
-            <el-button plain type="primary" @click="handleEdit(scope.row)" size="mini">编辑</el-button>
-            <el-button plain type="danger" size="mini" @click=del(scope.row.id)>删除</el-button>
+            <el-button plain size="mini" type="primary" @click="handleEdit(scope.row)">编辑</el-button>
+            <el-button plain size="mini" type="danger" @click=del(scope.row.id)>删除</el-button>
           </template>
         </el-table-column>
       </el-table>
 
       <div class="pagination">
         <el-pagination
-            background
-            @current-change="handleCurrentChange"
             :current-page="pageNum"
-            :page-sizes="[5, 10, 20]"
             :page-size="pageSize"
+            :page-sizes="[5, 10, 20]"
+            :total="total"
+            background
             layout="total, prev, pager, next"
-            :total="total">
+            @current-change="handleCurrentChange">
         </el-pagination>
       </div>
     </div>
 
 
-    <el-dialog title="部门信息" :visible.sync="fromVisible" width="40%" :close-on-click-modal="false" destroy-on-close>
-      <el-form label-width="100px" style="padding-right: 50px" :model="form" :rules="rules" ref="formRef">
-        <el-form-item prop="name" label="部门名称">
+    <el-dialog :close-on-click-modal="false" :visible.sync="fromVisible" destroy-on-close title="部门信息" width="40%">
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="100px" style="padding-right: 50px">
+        <el-form-item label="部门名称" prop="name">
           <el-input v-model="form.name" autocomplete="off"></el-input>
         </el-form-item>
-        <el-form-item prop="description" label="部门描述">
+        <el-form-item label="部门描述" prop="description">
           <el-input v-model="form.description" autocomplete="off"></el-input>
         </el-form-item>
 
@@ -93,7 +93,7 @@ export default {
   },
   created() {
     this.load(1),
-    this.loadHeaderData()
+        this.loadHeaderData()
   },
   methods: {
     handleAdd() {   // 新增数据

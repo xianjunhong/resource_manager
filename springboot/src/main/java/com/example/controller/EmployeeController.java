@@ -4,7 +4,6 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.example.common.Result;
 import com.example.entity.Employee;
 import com.example.service.EmployeeService;
-import com.example.service.impl.EmployeeServiceImpl;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;

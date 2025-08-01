@@ -4,20 +4,17 @@ import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.example.common.enums.RoleEnum;
-import com.example.entity.*;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.example.entity.Department;
+import com.example.entity.Employee;
+import com.example.entity.Salary;
 import com.example.mapper.SalaryMapper;
 import com.example.service.DepartmentService;
 import com.example.service.EmployeeService;
 import com.example.service.SalaryService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import com.example.utils.TokenUtils;
-import com.github.pagehelper.PageHelper;
-import com.github.pagehelper.PageInfo;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
-import java.util.List;
 
 /**
  * <p>
@@ -41,7 +38,7 @@ public class SalaryServiceImpl extends ServiceImpl<SalaryMapper, Salary> impleme
     public IPage<Salary> selectPage(Salary salary, Integer pageNum, Integer pageSize) {
         Page<Salary> page = new Page<>(pageNum, pageSize);
         LambdaQueryWrapper<Salary> wrapper = new LambdaQueryWrapper<>();
-        if(ObjectUtil.isNotEmpty(salary.getEmployeeId())){
+        if (ObjectUtil.isNotEmpty(salary.getEmployeeId())) {
             wrapper.like(Salary::getEmployeeId, salary.getEmployeeId());
         }
         Page<Salary> salaryPage = baseMapper.selectPage(page, wrapper);
@@ -51,7 +48,7 @@ public class SalaryServiceImpl extends ServiceImpl<SalaryMapper, Salary> impleme
 
             Department department = departmentService.getById(employee.getDepartmentId());
             item.setEmployeeName(employee.getUsername());
-            if(ObjectUtil.isNotEmpty( department)) item.setDepartmentName(department.getName());
+            if (ObjectUtil.isNotEmpty(department)) item.setDepartmentName(department.getName());
 
         });
         return salaryPage;

@@ -3,18 +3,13 @@ package com.example.service;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.example.entity.Financial;
-import com.example.mapper.FinancialMapper;
-import com.github.pagehelper.PageHelper;
-import com.github.pagehelper.PageInfo;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
 import java.util.List;
 import java.util.Map;
 
 @Service
-public interface FinancialService  extends IService<Financial> {
-
+public interface FinancialService extends IService<Financial> {
 
 
     /**

@@ -16,7 +16,9 @@ import com.example.vo.HolidayVo;
 public interface HolidayService extends IService<Holiday> {
 
     void add(Holiday holiday);
+
     Page<HolidayVo> selectPageWithRecord(Holiday holiday, Integer pageNum, Integer pageSize);
+
     Page<HolidayVo> selectPageWithApply(Holiday holiday, Integer pageNum, Integer pageSize);
 
     void approveApply(Holiday holiday);

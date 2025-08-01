@@ -55,8 +55,7 @@ public class JwtInterceptor implements HandlerInterceptor {
             // 根据userId查询数据库
             if (RoleEnum.ADMIN.name().equals(role)) {
                 account = adminService.selectById(Integer.valueOf(userId));
-            }
-            else if(RoleEnum.USER.name().equals(role)){
+            } else if (RoleEnum.USER.name().equals(role)) {
                 account = employeeServiceImpl.getById(Integer.valueOf(userId));
             }
         } catch (Exception e) {

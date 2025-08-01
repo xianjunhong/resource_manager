@@ -22,7 +22,7 @@ public class Result {
     }
 
     public static Result success(Object data) {
-        Result tResult = new Result (data);
+        Result tResult = new Result(data);
         tResult.setCode(ResultCodeEnum.SUCCESS.code);
         tResult.setMsg(ResultCodeEnum.SUCCESS.msg);
         return tResult;

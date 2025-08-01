@@ -49,7 +49,9 @@
 
     <!-- 根据ID删除资产申请 -->
     <delete id="deleteById">
-        delete from asset_info where id = #{id}
+        delete
+        from asset_info
+        where id = #{id}
     </delete>
 
     <!-- 批量删除 -->
@@ -62,7 +64,9 @@
 
     <!-- 根据ID查询资产申请 -->
     <select id="selectById" resultType="com.example.entity.AssetInfo">
-        select * from asset_info where id = #{id}
+        select *
+        from asset_info
+        where id = #{id}
     </select>
 
     <!-- 查询所有资产申请 -->
@@ -91,9 +95,8 @@
     </select>
 
     <select id="selectWordCloudStats" resultType="map">
-        SELECT
-            ai.name AS name,
-            SUM(ai.num) AS value
+        SELECT ai.name AS name,
+               SUM(ai.num) AS value
         FROM
             asset_info ai
 

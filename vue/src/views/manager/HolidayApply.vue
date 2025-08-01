@@ -1,82 +1,81 @@
 <template>
   <div>
     <div class="search">
-      <el-input placeholder="请输入请假原因查询" style="width: 200px" v-model="searchForm.name"></el-input>
-      <el-button type="info" plain style="margin-left: 10px" @click="load(1)">查询</el-button>
-      <el-button type="warning" plain style="margin-left: 10px" @click="reset">重置</el-button>
+      <el-input v-model="searchForm.name" placeholder="请输入请假原因查询" style="width: 200px"></el-input>
+      <el-button plain style="margin-left: 10px" type="info" @click="load(1)">查询</el-button>
+      <el-button plain style="margin-left: 10px" type="warning" @click="reset">重置</el-button>
     </div>
 
 
-
     <div class="table">
-      <el-table :data="tableData" stripe  @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center"></el-table-column>
-        <el-table-column prop="id" label="序号" width="80" align="center" sortable></el-table-column>
-        <el-table-column prop="employeeName" label="员工名称" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="departmentName" label="所属部门" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="reason" label="请假原因" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="startDate" label="开始时间" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="endDate" label="结束时间" show-overflow-tooltip></el-table-column>
+      <el-table :data="tableData" stripe @selection-change="handleSelectionChange">
+        <el-table-column align="center" type="selection" width="55"></el-table-column>
+        <el-table-column align="center" label="序号" prop="id" sortable width="80"></el-table-column>
+        <el-table-column label="员工名称" prop="employeeName" show-overflow-tooltip></el-table-column>
+        <el-table-column label="所属部门" prop="departmentName" show-overflow-tooltip></el-table-column>
+        <el-table-column label="请假原因" prop="reason" show-overflow-tooltip></el-table-column>
+        <el-table-column label="开始时间" prop="startDate" show-overflow-tooltip></el-table-column>
+        <el-table-column label="结束时间" prop="endDate" show-overflow-tooltip></el-table-column>
         <!--        <el-table-column prop="process" label="当前进度" show-overflow-tooltip></el-table-column>-->
-        <el-table-column prop="status" label="审批状态" show-overflow-tooltip></el-table-column>
-                <el-table-column prop="note" label="审批说明" show-overflow-tooltip></el-table-column>
+        <el-table-column label="审批状态" prop="status" show-overflow-tooltip></el-table-column>
+        <el-table-column label="审批说明" prop="note" show-overflow-tooltip></el-table-column>
 
-              <el-table-column label="操作" width="180" align="center">
-                <template v-slot="scope">
-                  <el-button plain type="primary" @click="handleEdit(scope.row)" size="mini">审批</el-button>
+        <el-table-column align="center" label="操作" width="180">
+          <template v-slot="scope">
+            <el-button plain size="mini" type="primary" @click="handleEdit(scope.row)">审批</el-button>
 
-                </template>
-              </el-table-column>
+          </template>
+        </el-table-column>
       </el-table>
 
       <div class="pagination">
         <el-pagination
-            background
-            @current-change="handleCurrentChange"
             :current-page="pageNum"
-            :page-sizes="[5, 10, 20]"
             :page-size="pageSize"
+            :page-sizes="[5, 10, 20]"
+            :total="total"
+            background
             layout="total, prev, pager, next"
-            :total="total">
+            @current-change="handleCurrentChange">
         </el-pagination>
       </div>
     </div>
 
 
-    <el-dialog title="审批信息" :visible.sync="fromVisible" width="40%" :close-on-click-modal="false" destroy-on-close>
-      <el-form label-width="100px" style="padding-right: 50px" :model="form" :rules="rules" ref="formRef">
+    <el-dialog :close-on-click-modal="false" :visible.sync="fromVisible" destroy-on-close title="审批信息" width="40%">
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="100px" style="padding-right: 50px">
 
 
-        <el-form-item prop="reason" label="请假原因">
-          <el-input v-model="form.reason" placeholder="请输入请假原因" disabled></el-input>
+        <el-form-item label="请假原因" prop="reason">
+          <el-input v-model="form.reason" disabled placeholder="请输入请假原因"></el-input>
         </el-form-item>
 
-        <el-form-item prop="startDate" label="开始时间">
+        <el-form-item label="开始时间" prop="startDate">
           <el-date-picker
               v-model="form.startDate"
-              type="date"
+              disabled
               placeholder="选择开始时间"
-              value-format="yyyy-MM-dd"
               style="width: 100%"
-              disabled>
+              type="date"
+              value-format="yyyy-MM-dd">
           </el-date-picker>
         </el-form-item>
-        <el-form-item prop="endDate" label="结束时间">
+        <el-form-item label="结束时间" prop="endDate">
           <el-date-picker
               v-model="form.endDate"
-              type="date"
+              disabled
               placeholder="选择结束时间"
-              value-format="yyyy-MM-dd"
               style="width: 100%"
-              disabled>
+              type="date"
+              value-format="yyyy-MM-dd">
           </el-date-picker>
         </el-form-item>
-        <el-form-item prop="note" label="审批说明">
-          <el-input type="textarea" v-model="form.note" placeholder="请输入审批说明" ></el-input>
+        <el-form-item label="审批说明" prop="note">
+          <el-input v-model="form.note" placeholder="请输入审批说明" type="textarea"></el-input>
         </el-form-item>
 
       </el-form>
-      <div slot="footer" class="dialog-footer"  >
+      <div slot="footer" class="dialog-footer">
         <el-button @click="fromVisible = false">取消</el-button>
         <el-button type="success" @click="approveApply">申请通过</el-button>
         <el-button type="danger" @click="rejectApply">拒绝通过</el-button>
@@ -109,13 +108,11 @@ export default {
         name: ''
       },
 
-      form: {
-
-      },
+      form: {},
       rules: {
-        reason: [{ required: true, message: '请输入请假原因', trigger: 'blur' }],
-        startDate: [{ required: true, message: '请选择开始时间', trigger: 'change' }],
-        endDate: [{ required: true, message: '请选择结束时间', trigger: 'change' }],
+        reason: [{required: true, message: '请输入请假原因', trigger: 'blur'}],
+        startDate: [{required: true, message: '请选择开始时间', trigger: 'change'}],
+        endDate: [{required: true, message: '请选择结束时间', trigger: 'change'}],
 
       }
     }
@@ -225,12 +222,12 @@ export default {
       })
     },
     //拒绝请求
-    rejectApply(){
+    rejectApply() {
       console.log('拒绝')
       this.$request({
         url: '/holiday/rejectApply',
         method: 'PUT',
-        data:this.form,
+        data: this.form,
       }).then(res => {
         if (res.code === '200') {
           this.$message.success('已提交')
@@ -241,13 +238,13 @@ export default {
         }
       })
     },
-  //  同意请求
-    approveApply(){
+    //  同意请求
+    approveApply() {
       console.log(123)
       this.$request({
         url: '/holiday/approveApply',
         method: 'PUT',
-        data:this.form,
+        data: this.form,
       }).then(res => {
         if (res.code === '200') {
           this.$message.success('已提交')

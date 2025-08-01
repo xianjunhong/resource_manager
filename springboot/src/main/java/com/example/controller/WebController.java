@@ -39,7 +39,7 @@ public class WebController {
         }
         if (RoleEnum.ADMIN.name().equals(account.getRole())) {
             account = adminService.login(account);
-        }else if (RoleEnum.USER.name().equals(account.getRole())) {
+        } else if (RoleEnum.USER.name().equals(account.getRole())) {
             account = employeeServiceImpl.login(account);
         }
         return Result.success(account);
@@ -56,7 +56,7 @@ public class WebController {
         }
         if (RoleEnum.ADMIN.name().equals(account.getRole())) {
             adminService.register(account);
-        }else if (RoleEnum.USER.name().equals(account.getRole())) {
+        } else if (RoleEnum.USER.name().equals(account.getRole())) {
             employeeServiceImpl.register(account);
         }
         return Result.success();
@@ -73,8 +73,7 @@ public class WebController {
         }
         if (RoleEnum.ADMIN.name().equals(account.getRole())) {
             adminService.updatePassword(account);
-        }
-        else if (RoleEnum.USER.name().equals(account.getRole())) {
+        } else if (RoleEnum.USER.name().equals(account.getRole())) {
             employeeServiceImpl.updatePassword(account);
         }
         return Result.success();

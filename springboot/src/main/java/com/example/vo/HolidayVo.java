@@ -1,6 +1,6 @@
 package com.example.vo;
 
-import lombok.Data;  // 保持 @Data 以确保 getter/setter
+import lombok.Data;
 
 import java.time.LocalDate;
 

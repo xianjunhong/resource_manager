@@ -1,7 +1,6 @@
 import com.baomidou.mybatisplus.annotation.FieldFill;
 import com.baomidou.mybatisplus.generator.FastAutoGenerator;
 import com.baomidou.mybatisplus.generator.config.OutputFile;
-
 import com.baomidou.mybatisplus.generator.engine.VelocityTemplateEngine;
 import com.baomidou.mybatisplus.generator.fill.Column;
 
@@ -17,10 +16,10 @@ public class CodeGenerator {
         FastAutoGenerator.create(url, username, password)
                 // 全局配置
                 .globalConfig(builder ->
-                        builder.author("Frank")  // 作者名（生成在注释里）
+                                builder.author("Frank")  // 作者名（生成在注释里）
 //                                .enableSpringdoc()  // 开启Swagger注解（可选，如果用API文档）
-                                .outputDir("D:\\GitProgress\\企业人力资源管理系统\\resource_manager\\temp")  // 输出目录（改成你的项目java路径）
-                                .commentDate("yyyy-MM-dd")  // 注释日期格式
+                                        .outputDir("D:\\GitProgress\\企业人力资源管理系统\\resource_manager\\temp")  // 输出目录（改成你的项目java路径）
+                                        .commentDate("yyyy-MM-dd")  // 注释日期格式
                 )
                 // 包配置（生成的类放哪个包）
                 .packageConfig(builder ->

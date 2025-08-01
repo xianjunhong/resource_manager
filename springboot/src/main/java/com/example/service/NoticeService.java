@@ -13,6 +13,7 @@ public interface NoticeService extends IService<Notice> {  // 继承MP的IServic
 
     /**
      * 查询所有（支持条件）
+     *
      * @param notice 查询条件
      * @return 列表
      */
@@ -20,8 +21,9 @@ public interface NoticeService extends IService<Notice> {  // 继承MP的IServic
 
     /**
      * 分页查询（支持条件）
-     * @param notice 查询条件
-     * @param pageNum 当前页
+     *
+     * @param notice   查询条件
+     * @param pageNum  当前页
      * @param pageSize 每页大小
      * @return IPage
      */

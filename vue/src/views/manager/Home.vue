@@ -6,18 +6,18 @@
 
     <!-- 第一行：公告列表 -->
     <div style=" display: flex">
-    <div class="card" style="width: 50%">
-      <div style="margin-bottom: 30px; font-size: 20px; font-weight: bold">公告列表</div>
-      <div>
-        <el-timeline reverse>
-          <el-timeline-item v-for="item in notices" :key="item.id" :timestamp="item.time">
-            <el-popover placement="right" width="200" trigger="hover" :content="item.content">
-              <span slot="reference">{{ item.title }}</span>
-            </el-popover>
-          </el-timeline-item>
-        </el-timeline>
+      <div class="card" style="width: 50%">
+        <div style="margin-bottom: 30px; font-size: 20px; font-weight: bold">公告列表</div>
+        <div>
+          <el-timeline reverse>
+            <el-timeline-item v-for="item in notices" :key="item.id" :timestamp="item.time">
+              <el-popover :content="item.content" placement="right" trigger="hover" width="200">
+                <span slot="reference">{{ item.title }}</span>
+              </el-popover>
+            </el-timeline-item>
+          </el-timeline>
+        </div>
       </div>
-    </div>
       <div class="card" style="width: 50%; ">
         <div style="margin-bottom: 10px; font-size: 18px; font-weight: bold">资产申请记录</div>
         <div ref="assetWordCloudChart" style="width: 100%; height: 250px;"></div>
@@ -140,9 +140,9 @@ export default {
     updateDeptExpenseChart() {
       if (!this.deptExpenseChart) return
       const option = {
-        title: { text: '部门财务支出', left: 'center' },
-        tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
-        legend: { orient: 'vertical', left: 'left' },
+        title: {text: '部门财务支出', left: 'center'},
+        tooltip: {trigger: 'item', formatter: '{b}: {c} ({d}%)'},
+        legend: {orient: 'vertical', left: 'left'},
         series: [
           {
             name: '财务支出',
@@ -164,17 +164,17 @@ export default {
     updateDeptEmployeeChart() {
       if (!this.deptEmployeeChart) return
       const option = {
-        title: { text: '部门人员数量', left: 'center' },
-        tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
-        xAxis: { type: 'category', data: this.deptEmployeeData.map(item => item.name) },
-        yAxis: { type: 'value' },
+        title: {text: '部门人员数量', left: 'center'},
+        tooltip: {trigger: 'axis', axisPointer: {type: 'shadow'}},
+        xAxis: {type: 'category', data: this.deptEmployeeData.map(item => item.name)},
+        yAxis: {type: 'value'},
         series: [
           {
             name: '人员数量',
             type: 'bar',
             barWidth: '60%',
             data: this.deptEmployeeData.map(item => item.count),
-            label: { show: true, position: 'top' }
+            label: {show: true, position: 'top'}
           }
         ]
       }
@@ -183,8 +183,8 @@ export default {
     updateAssetWordCloudChart() {
       if (!this.assetWordCloudChart) return
       const option = {
-        title: { text: '资产申请记录', left: 'center' },
-        tooltip: { trigger: 'item', formatter: '{b}: {c} 次' },
+        title: {text: '资产申请记录', left: 'center'},
+        tooltip: {trigger: 'item', formatter: '{b}: {c} 次'},
         series: [
           {
             type: 'wordCloud',

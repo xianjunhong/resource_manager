@@ -7,7 +7,6 @@ import com.example.entity.Account;
 import com.example.entity.Salary;
 import com.example.service.SalaryService;
 import com.example.utils.TokenUtils;
-import com.github.pagehelper.PageInfo;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -85,7 +84,7 @@ public class SalaryController {
                              @RequestParam(defaultValue = "1") Integer pageNum,
                              @RequestParam(defaultValue = "10") Integer pageSize) {
         Account currentUser = TokenUtils.getCurrentUser();
-        if (RoleEnum.USER.name().equals(currentUser.getRole())){
+        if (RoleEnum.USER.name().equals(currentUser.getRole())) {
             salary.setEmployeeId(currentUser.getId());
         }
         IPage<Salary> page = salaryService.selectPage(salary, pageNum, pageSize);

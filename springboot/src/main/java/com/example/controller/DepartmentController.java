@@ -5,7 +5,6 @@ import com.example.common.Result;
 import com.example.entity.Department;
 import com.example.service.DepartmentService;
 import com.example.service.impl.EmployeeServiceImpl;
-import com.github.pagehelper.PageInfo;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;

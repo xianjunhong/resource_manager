@@ -3,61 +3,61 @@
     <div class="search">
       <el-date-picker
           v-model="searchForm.payDate"
-          type="month"
           placeholder="选择薪资月份"
-          value-format="yyyy-MM"
-          style="width: 200px">
+          style="width: 200px"
+          type="month"
+          value-format="yyyy-MM">
       </el-date-picker>
-      <el-button type="info" plain style="margin-left: 10px" @click="load(1)">查询</el-button>
-      <el-button type="warning" plain style="margin-left: 10px" @click="reset">重置</el-button>
+      <el-button plain style="margin-left: 10px" type="info" @click="load(1)">查询</el-button>
+      <el-button plain style="margin-left: 10px" type="warning" @click="reset">重置</el-button>
     </div>
 
-    <div class="operation" v-if="user.role === 'ADMIN'">
-      <el-button type="primary" plain @click="handleAdd">新增</el-button>
-      <el-button type="danger" plain @click="delBatch">批量删除</el-button>
+    <div v-if="user.role === 'ADMIN'" class="operation">
+      <el-button plain type="primary" @click="handleAdd">新增</el-button>
+      <el-button plain type="danger" @click="delBatch">批量删除</el-button>
     </div>
 
     <div class="table">
-      <el-table :data="tableData" stripe  @selection-change="handleSelectionChange">
-        <el-table-column type="selection" width="55" align="center"></el-table-column>
-        <el-table-column prop="id" label="序号" width="80" align="center" sortable></el-table-column>
-        <el-table-column prop="employeeName" label="员工名称" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="departmentName" label="部门名称" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="baseSalary" label="基础薪资" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="bonus" label="奖金" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="deduction" label="扣除金额" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="netSalary" label="净工资" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="payDate" label="发放时间" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="startDate" label="开始时间" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="endDate" label="结束时间" show-overflow-tooltip></el-table-column>
-        <el-table-column prop="remark" label="备注" show-overflow-tooltip></el-table-column>
+      <el-table :data="tableData" stripe @selection-change="handleSelectionChange">
+        <el-table-column align="center" type="selection" width="55"></el-table-column>
+        <el-table-column align="center" label="序号" prop="id" sortable width="80"></el-table-column>
+        <el-table-column label="员工名称" prop="employeeName" show-overflow-tooltip></el-table-column>
+        <el-table-column label="部门名称" prop="departmentName" show-overflow-tooltip></el-table-column>
+        <el-table-column label="基础薪资" prop="baseSalary" show-overflow-tooltip></el-table-column>
+        <el-table-column label="奖金" prop="bonus" show-overflow-tooltip></el-table-column>
+        <el-table-column label="扣除金额" prop="deduction" show-overflow-tooltip></el-table-column>
+        <el-table-column label="净工资" prop="netSalary" show-overflow-tooltip></el-table-column>
+        <el-table-column label="发放时间" prop="payDate" show-overflow-tooltip></el-table-column>
+        <el-table-column label="开始时间" prop="startDate" show-overflow-tooltip></el-table-column>
+        <el-table-column label="结束时间" prop="endDate" show-overflow-tooltip></el-table-column>
+        <el-table-column label="备注" prop="remark" show-overflow-tooltip></el-table-column>
 
-        <el-table-column label="操作" width="180" align="center">
+        <el-table-column align="center" label="操作" width="180">
           <template v-slot="scope">
-            <el-button plain type="primary" @click="handleEdit(scope.row)" size="mini">编辑</el-button>
-            <el-button plain type="danger" size="mini" @click=del(scope.row.id)>删除</el-button>
+            <el-button plain size="mini" type="primary" @click="handleEdit(scope.row)">编辑</el-button>
+            <el-button plain size="mini" type="danger" @click=del(scope.row.id)>删除</el-button>
           </template>
         </el-table-column>
       </el-table>
 
       <div class="pagination">
         <el-pagination
-            background
-            @current-change="handleCurrentChange"
             :current-page="pageNum"
-            :page-sizes="[5, 10, 20]"
             :page-size="pageSize"
+            :page-sizes="[5, 10, 20]"
+            :total="total"
+            background
             layout="total, prev, pager, next"
-            :total="total">
+            @current-change="handleCurrentChange">
         </el-pagination>
       </div>
     </div>
 
 
-    <el-dialog title="薪资信息" :visible.sync="fromVisible" width="40%" :close-on-click-modal="false" destroy-on-close>
-      <el-form label-width="100px" style="padding-right: 50px" :model="form" :rules="rules" ref="formRef">
-        <el-form-item prop="employeeId" label="员工" >
-          <el-select v-model="form.employeeId" placeholder="请选择员工 " :disabled="form.id != null" style="width: 100%">
+    <el-dialog :close-on-click-modal="false" :visible.sync="fromVisible" destroy-on-close title="薪资信息" width="40%">
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="100px" style="padding-right: 50px">
+        <el-form-item label="员工" prop="employeeId">
+          <el-select v-model="form.employeeId" :disabled="form.id != null" placeholder="请选择员工 " style="width: 100%">
             <el-option
                 v-for="item in employeeData"
                 :key="item.id"
@@ -67,43 +67,43 @@
           </el-select>
         </el-form-item>
 
-        <el-form-item prop="baseSalary" label="基础薪资">
+        <el-form-item label="基础薪资" prop="baseSalary">
           <el-input v-model="form.baseSalary" placeholder="请输入基础薪资" @input="calculateNetSalary"></el-input>
         </el-form-item>
-        <el-form-item prop="bonus" label="奖金">
+        <el-form-item label="奖金" prop="bonus">
           <el-input v-model="form.bonus" placeholder="请输入奖金" @input="calculateNetSalary"></el-input>
         </el-form-item>
-        <el-form-item prop="deduction" label="扣除金额">
+        <el-form-item label="扣除金额" prop="deduction">
           <el-input v-model="form.deduction" placeholder="请输入扣除金额" @input="calculateNetSalary"></el-input>
         </el-form-item>
-        <el-form-item prop="netSalary" label="净工资">
-          <el-input v-model="form.netSalary" placeholder="净工资" disabled></el-input>
+        <el-form-item label="净工资" prop="netSalary">
+          <el-input v-model="form.netSalary" disabled placeholder="净工资"></el-input>
         </el-form-item>
-        <el-form-item prop="payDate" label="发放时间">
+        <el-form-item label="发放时间" prop="payDate">
           <el-date-picker
               v-model="form.payDate"
-              type="date"
               placeholder="选择发放时间"
+              type="date"
               value-format="yyyy-MM-dd">
           </el-date-picker>
         </el-form-item>
-        <el-form-item prop="startDate" label="开始时间">
+        <el-form-item label="开始时间" prop="startDate">
           <el-date-picker
               v-model="form.startDate"
-              type="date"
               placeholder="选择开始时间"
+              type="date"
               value-format="yyyy-MM-dd">
           </el-date-picker>
         </el-form-item>
-        <el-form-item prop="endDate" label="结束时间">
+        <el-form-item label="结束时间" prop="endDate">
           <el-date-picker
               v-model="form.endDate"
-              type="date"
               placeholder="选择结束时间"
+              type="date"
               value-format="yyyy-MM-dd">
           </el-date-picker>
         </el-form-item>
-        <el-form-item prop="remark" label="备注">
+        <el-form-item label="备注" prop="remark">
           <el-input v-model="form.remark" placeholder="请输入备注"></el-input>
         </el-form-item>
       </el-form>
@@ -153,16 +153,16 @@ export default {
         remark: ''
       },
       rules: {
-        employeeId: [{ required: true, message: '请选择员工', trigger: 'change' }],
+        employeeId: [{required: true, message: '请选择员工', trigger: 'change'}],
 
-        baseSalary: [{ required: true, message: '请输入基础薪资', trigger: 'blur' }],
-        bonus: [{ required: false, message: '请输入奖金', trigger: 'blur' }],
-        deduction: [{ required: false, message: '请输入扣除金额', trigger: 'blur' }],
-        netSalary: [{ required: true, message: '请输入净工资', trigger: 'blur' }],
-        payDate: [{ required: true, message: '请选择发放时间', trigger: 'change' }],
-        startDate: [{ required: true, message: '请选择开始时间', trigger: 'change' }],
-        endDate: [{ required: true, message: '请选择结束时间', trigger: 'change' }],
-        remark: [{ required: false, message: '请输入备注', trigger: 'blur' }]
+        baseSalary: [{required: true, message: '请输入基础薪资', trigger: 'blur'}],
+        bonus: [{required: false, message: '请输入奖金', trigger: 'blur'}],
+        deduction: [{required: false, message: '请输入扣除金额', trigger: 'blur'}],
+        netSalary: [{required: true, message: '请输入净工资', trigger: 'blur'}],
+        payDate: [{required: true, message: '请选择发放时间', trigger: 'change'}],
+        startDate: [{required: true, message: '请选择开始时间', trigger: 'change'}],
+        endDate: [{required: true, message: '请选择结束时间', trigger: 'change'}],
+        remark: [{required: false, message: '请输入备注', trigger: 'blur'}]
       }
     }
   },

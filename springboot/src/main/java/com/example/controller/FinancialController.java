@@ -7,10 +7,9 @@ import com.example.common.enums.RoleEnum;
 import com.example.entity.Account;
 import com.example.entity.Employee;
 import com.example.entity.Financial;
-import com.example.service.impl.EmployeeServiceImpl;
 import com.example.service.FinancialService;
+import com.example.service.impl.EmployeeServiceImpl;
 import com.example.utils.TokenUtils;
-import com.github.pagehelper.PageInfo;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
@@ -91,9 +90,9 @@ public class FinancialController {
                              @RequestParam(defaultValue = "1") Integer pageNum,
                              @RequestParam(defaultValue = "10") Integer pageSize) {
         Account currentUser = TokenUtils.getCurrentUser();
-        if (RoleEnum.USER.name().equals(currentUser.getRole())){
+        if (RoleEnum.USER.name().equals(currentUser.getRole())) {
             Employee employee = employeeServiceImpl.getById(currentUser.getId());
-            if(LevelEnum.HEADER.level.equals(employee.getLevel())) {
+            if (LevelEnum.HEADER.level.equals(employee.getLevel())) {
                 financial.setDepartmentId(employee.getDepartmentId());
             }
         }

@@ -1,11 +1,11 @@
 package com.example.controller;
 
-import com.baomidou.mybatisplus.core.metadata.IPage;  // MP的分页接口
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;  // MP的Page类
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.example.common.Result;
 import com.example.entity.Notice;
 import com.example.service.NoticeService;
 import org.springframework.web.bind.annotation.*;
+
 import javax.annotation.Resource;
 import java.util.List;
 

@@ -1,4 +1,3 @@
-
 package com.example.common.config;
 
 import com.baomidou.mybatisplus.annotation.DbType;

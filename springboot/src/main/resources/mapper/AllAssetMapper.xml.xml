@@ -37,7 +37,9 @@
 
     <!-- 根据ID删除资产 -->
     <delete id="deleteById">
-        delete from all_asset where id = #{id}
+        delete
+        from all_asset
+        where id = #{id}
     </delete>
 
     <!-- 批量删除 -->
@@ -50,7 +52,9 @@
 
     <!-- 根据ID查询资产 -->
     <select id="selectById" resultType="com.example.entity.AllAsset">
-        select * from all_asset where id = #{id}
+        select *
+        from all_asset
+        where id = #{id}
     </select>
 
     <!-- 查询所有资产 -->

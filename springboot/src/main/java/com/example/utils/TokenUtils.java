@@ -36,12 +36,6 @@ public class TokenUtils {
     @Resource
     EmployeeServiceImpl employeeServiceImpl;
 
-    @PostConstruct
-    public void setUserService() {
-        staticAdminService = adminService;
-        staticEmployeeServiceImpl = employeeServiceImpl;
-    }
-
     /**
      * 生成token
      */
@@ -64,8 +58,7 @@ public class TokenUtils {
                 String role = userRole.split("-")[1];    // 获取角色
                 if (RoleEnum.ADMIN.name().equals(role)) {
                     return staticAdminService.selectById(Integer.valueOf(userId));
-                }
-                else if(RoleEnum.USER.name().equals(role)){
+                } else if (RoleEnum.USER.name().equals(role)) {
                     return staticEmployeeServiceImpl.getById(Integer.valueOf(userId));
                 }
             }
@@ -73,6 +66,12 @@ public class TokenUtils {
             log.error("获取当前用户信息出错", e);
         }
         return new Account();  // 返回空的账号对象
+    }
+
+    @PostConstruct
+    public void setUserService() {
+        staticAdminService = adminService;
+        staticEmployeeServiceImpl = employeeServiceImpl;
     }
 }
 
