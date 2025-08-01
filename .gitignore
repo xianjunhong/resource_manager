@@ -45,8 +45,12 @@ out/
 .vscode/  # VS Code 配置（如果用 VS Code 编辑前端）
 
 # 前端忽略（假设 Node.js 框架，如 Vue/React/Angular）
-node_modules/  # npm 依赖，不要上传（太大，用 package.json 安装）
-dist/         # 构建输出目录
+# 前端忽略
+vue/node_modules/
+vue/dist/  # 如果有
+node_modules/  # 或者用这个通用匹配（会忽略所有子目录下的）
+
+
 build/        # 另一些框架的构建目录
 .tmp/
 .temp/
